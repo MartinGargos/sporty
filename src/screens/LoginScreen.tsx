@@ -51,6 +51,10 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
+      {/* 🎨 REDESIGN 2026 - Test badge */}
+      <View style={{ backgroundColor: '#22c55e', padding: 8, borderRadius: 8, marginBottom: 16, alignSelf: 'center' }}>
+        <Text style={{ color: '#022c22', fontSize: 12, fontWeight: '600' }}>🎨 REDESIGN 2026</Text>
+      </View>
       <Text style={styles.title}>Sporty</Text>
       <Text style={styles.subtitle}>Najdi spoluhráče na raketové sporty</Text>
 
