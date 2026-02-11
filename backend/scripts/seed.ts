@@ -3,6 +3,8 @@ import * as dotenv from 'dotenv';
 import { AppDataSource } from '../src/database/data-source';
 import { Sport } from '../src/sports/entities/sport.entity';
 import { Venue } from '../src/venues/entities/venue.entity';
+import { User } from '../src/users/entities/user.entity';
+import * as bcrypt from 'bcrypt';
 
 dotenv.config();
 
@@ -14,6 +16,7 @@ async function seedDatabase() {
 
     const sportRepo = AppDataSource.getRepository(Sport);
     const venueRepo = AppDataSource.getRepository(Venue);
+    const userRepo = AppDataSource.getRepository(User);
 
     // Seed sports
     console.log('\nVytváření sportů...');
@@ -124,6 +127,28 @@ async function seedDatabase() {
       } else {
         console.log(`○ Sportoviště již existuje: ${venueData.name}`);
       }
+    }
+
+    // Seed test user
+    console.log('\nVytváření testovacího uživatele...');
+    const testEmail = 'test@test.czk';
+    const testPassword = 'test';
+    const existingUser = await userRepo.findOne({ where: { email: testEmail } });
+    
+    if (!existingUser) {
+      const passwordHash = await bcrypt.hash(testPassword, 10);
+      const testUser = userRepo.create({
+        email: testEmail,
+        passwordHash,
+        name: 'Test User',
+        location: 'Ostrava',
+        language: 'cs',
+        noShows: 0,
+      });
+      await userRepo.save(testUser);
+      console.log(`✓ Testovací uživatel vytvořen: ${testEmail}`);
+    } else {
+      console.log(`○ Testovací uživatel již existuje: ${testEmail}`);
     }
 
     console.log('\n✓ Seeding dokončeno');
